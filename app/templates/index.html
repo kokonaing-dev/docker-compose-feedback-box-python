@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Box</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center font-sans">
+    <h1 class="text-3xl font-bold mt-10 text-gray-800">Welcome to the Feedback Box</h1>
+
+    <form action="/" method="post" class="bg-white p-6 rounded-xl shadow-md mt-6 w-11/12 max-w-lg">
+        <label for="feedback" class="block font-semibold text-gray-700 mb-1">Your Feedback:</label>
+        <textarea id="feedback" name="feedback" rows="4" placeholder="Share your thoughts..." 
+        class="w-full p-3 rounded-md border border-gray-300 mb-4 focus:outline-none focus:ring-2 focus:ring-green-500"></textarea>
+
+        <label for="author" class="block font-semibold text-gray-700 mb-1">Your Name:</label>
+        <input type="text" id="author" name="author" placeholder="Enter your name" class="w-full p-3 rounded-md border border-gray-300 mb-4 focus:outline-none focus:ring-2 focus:ring-green-500">
+
+        <input type="submit" value="Submit" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-md cursor-pointer transition-colors">
+    </form>
+
+    <h2 class="text-2xl font-semibold mt-10 text-gray-800">Previous Feedback</h2>
+    <ul class="w-11/12 max-w-lg mt-4 space-y-4 overflow-y-auto">
+        {% for entry in feedback_entries %}
+            <li class="bg-white p-4 rounded-xl shadow hover:shadow-lg transition-shadow">
+                <span class="text-green-500 font-bold">{{ entry.author or "Anonymous" }}</span>
+                <p class="text-gray-700 mt-1">{{ entry.feedback }}</p>
+            </li>
+        {% else %}
+            <li class="bg-white p-4 rounded-xl shadow">
+                No feedback yet. Be the first to submit!
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

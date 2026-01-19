@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.env/
+.env*/
+.venv/
+pip-wheel-metadata/
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.coverage.*
+nosetests.xml
+coverage.xml
+
+# Logs
+*.log
+
+# Docker
+docker-compose.override.yml
+
+# Database (MySQL)
+db_data/
+mysql-data/
+*.dump.sql
+*.backup.sql
+
+# OS / Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
